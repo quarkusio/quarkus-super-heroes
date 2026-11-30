@@ -1,0 +1,16 @@
+# Block Secrets ignore rules
+# Paths are relative to the repository root.
+# All values below are fake, demo-only credentials (e.g. superman, superbad, locations)
+# for the sample application's local databases, or their base64-encoded equivalents.
+
+- paths:
+    # Generated Docker Compose / Kubernetes / OpenShift / Knative / Minikube / Helm descriptors (root-level)
+    - "deploy/**"
+    # Generated per-service descriptors (deploy/helm/**/secret.yaml, deploy/k8s/**, etc.)
+    - "*/deploy/**"
+    # Per-service Docker Compose sources containing demo database passwords
+    - "*/src/main/docker-compose/**"
+    # Per-service Kubernetes secret/config sources containing base64-encoded demo passwords
+    - "*/src/main/kubernetes/**"
+    # Demo live-reload password used for the remote dev mode sample
+    - "rest-fights/deploy-for-remote-dev.sh"
