@@ -8,10 +8,10 @@ import java.util.List;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
 
-import jakarta.enterprise.inject.Any;
 import jakarta.inject.Inject;
 
 import org.eclipse.microprofile.reactive.messaging.Channel;
+import org.eclipse.microprofile.reactive.messaging.spi.Connector;
 import org.junit.jupiter.api.Test;
 
 import io.quarkus.test.junit.QuarkusTest;
@@ -23,7 +23,7 @@ import io.quarkus.sample.superheroes.statistics.domain.TeamScore;
 
 import io.smallrye.mutiny.Multi;
 import io.smallrye.mutiny.helpers.test.AssertSubscriber;
-import io.smallrye.reactive.messaging.memory.InMemoryConnector;
+import io.smallrye.reactive.messaging.memory.TestingConnector;
 
 /**
  * Tests for the {@link SuperStats} class. Not a {@link io.quarkus.test.junit.QuarkusTest @QuarkusTest} because the test can simply call the methods with the appropriate input.
@@ -42,8 +42,8 @@ class SuperStatsTests {
   SuperStats superStats;
 
   @Inject
-  @Any
-  InMemoryConnector inMemoryConnector;
+  @Connector("smallrye-testing")
+  TestingConnector inMemoryConnector;
 
   @Inject
   @Channel(SuperStats.TEAM_STATS_CHANNEL_NAME)
@@ -66,7 +66,7 @@ class SuperStatsTests {
 
     // Create 10 fights, split between heroes & villains winning
     createSampleFights()
-      .forEach(fight -> this.inMemoryConnector.source(SuperStats.FIGHTS_CHANNEL_NAME).send(fight));
+      .forEach(fight -> this.inMemoryConnector.source(SuperStats.FIGHTS_CHANNEL_NAME).deliver(fight));
 
     // Get team scores
     var teamScores = teamScoresSubscription

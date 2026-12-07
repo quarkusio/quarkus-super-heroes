@@ -8,9 +8,7 @@ import jakarta.ws.rs.Path;
 import jakarta.ws.rs.Produces;
 
 import org.eclipse.microprofile.config.inject.ConfigProperty;
-
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import io.smallrye.common.annotation.NonBlocking;
 
 /**
@@ -31,7 +29,7 @@ public class EnvResource {
     @GET
     @Produces(APPLICATION_JSON)
     @NonBlocking
-    public String getConfig() throws JsonProcessingException {
+    public String getConfig() {
         var config = new Config(this.url, this.calculateApiBaseUrl);
 
         // We could just return the Config object, but that would be json, and we want a

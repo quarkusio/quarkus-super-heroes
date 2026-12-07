@@ -69,7 +69,7 @@ cd rest-heroes && ./mvnw quarkus:dev
 - **Contract-first**: All REST services (rest-villains, rest-heroes, rest-narration, rest-fights) use the [Quarkiverse OpenAPI Generator Server extension](https://docs.quarkiverse.io/quarkus-openapi-generator/dev/server.html) to generate JAX-RS resource interfaces from `src/main/resources/openapi/openapi.yml` at build time
 - **Contract testing**: Pact consumer/provider tests across services (pact files in `src/test/resources/pacts/`)
 - **Dev Services**: Quarkus auto-starts databases, Kafka, etc. in dev/test mode — Docker/Podman must be running
-- **Test messaging**: Kafka replaced with `smallrye-in-memory` connector in `%test` profile
+- **Test messaging**: Kafka replaced with `smallrye-testing` connector in `%test` profile
 
 ## Code Style
 
