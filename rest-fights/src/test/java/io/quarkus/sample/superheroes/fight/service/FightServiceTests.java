@@ -7,13 +7,13 @@ import static org.mockito.Mockito.*;
 import java.time.Duration;
 import java.util.List;
 
-import jakarta.enterprise.inject.Any;
 import jakarta.inject.Inject;
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.ConstraintViolationException;
 import jakarta.ws.rs.InternalServerErrorException;
 
 import org.eclipse.microprofile.reactive.messaging.Message;
+import org.eclipse.microprofile.reactive.messaging.spi.Connector;
 import org.eclipse.microprofile.rest.client.inject.RestClient;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -31,13 +31,13 @@ import io.quarkus.sample.superheroes.fight.FightImage;
 import io.quarkus.sample.superheroes.fight.FightRequest;
 import io.quarkus.sample.superheroes.fight.Fighters;
 import io.quarkus.sample.superheroes.fight.ImageGenerationRequest;
-import io.quarkus.sample.superheroes.fight.client.NarrationImageGenerationRequest;
 import io.quarkus.sample.superheroes.fight.ShorterTimeoutsProfile;
 import io.quarkus.sample.superheroes.fight.client.FightToNarrate;
 import io.quarkus.sample.superheroes.fight.client.Hero;
 import io.quarkus.sample.superheroes.fight.client.HeroClient;
 import io.quarkus.sample.superheroes.fight.client.LocationClient;
 import io.quarkus.sample.superheroes.fight.client.NarrationClient;
+import io.quarkus.sample.superheroes.fight.client.NarrationImageGenerationRequest;
 import io.quarkus.sample.superheroes.fight.client.Villain;
 import io.quarkus.sample.superheroes.fight.client.VillainClient;
 import io.quarkus.sample.superheroes.fight.config.FightConfig;
@@ -47,12 +47,12 @@ import io.grpc.Status;
 import io.grpc.StatusRuntimeException;
 import io.smallrye.mutiny.Uni;
 import io.smallrye.mutiny.helpers.test.UniAssertSubscriber;
-import io.smallrye.reactive.messaging.memory.InMemoryConnector;
+import io.smallrye.reactive.messaging.memory.TestingConnector;
 
 /**
  * Tests for the service layer ({@link FightService}).
  * <p>
- *   Uses an {@link io.smallrye.reactive.messaging.memory.InMemoryConnector} to represent the Kafka instance.
+ *   Uses an {@link io.smallrye.reactive.messaging.memory.TestingConnector} to represent the Kafka instance.
  * </p>
  */
 @QuarkusTest
@@ -83,8 +83,8 @@ class FightServiceTests extends FightServiceTestsBase {
   NarrationClient narrationClient;
 
   @Inject
-  @Any
-  InMemoryConnector emitterConnector;
+  @Connector("smallrye-testing")
+  TestingConnector emitterConnector;
 
   @Inject
   FightMapper fightMapper;
@@ -640,7 +640,7 @@ class FightServiceTests extends FightServiceTestsBase {
       .usingRecursiveComparison()
 			.isEqualTo(fightOutcome);
 
-		var emittedMessages = this.emitterConnector.sink(FIGHTS_CHANNEL_NAME).received();
+		var emittedMessages = this.emitterConnector.outgoing(FIGHTS_CHANNEL_NAME).sent();
 
 		assertThat(emittedMessages)
 			.isNotNull()
@@ -696,7 +696,7 @@ class FightServiceTests extends FightServiceTestsBase {
 			.usingRecursiveComparison()
 			.isEqualTo(fightOutcome);
 
-		var emittedMessages = this.emitterConnector.sink(FIGHTS_CHANNEL_NAME).received();
+    var emittedMessages = this.emitterConnector.outgoing(FIGHTS_CHANNEL_NAME).sent();
 
 		assertThat(emittedMessages)
 			.isNotNull()
@@ -752,7 +752,7 @@ class FightServiceTests extends FightServiceTestsBase {
 			.usingRecursiveComparison()
 			.isEqualTo(fightOutcome);
 
-		var emittedMessages = this.emitterConnector.sink(FIGHTS_CHANNEL_NAME).received();
+		var emittedMessages = this.emitterConnector.outgoing(FIGHTS_CHANNEL_NAME).sent();
 
 		assertThat(emittedMessages)
 			.isNotNull()
