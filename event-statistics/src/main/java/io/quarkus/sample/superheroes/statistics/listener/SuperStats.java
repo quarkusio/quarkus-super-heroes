@@ -32,8 +32,8 @@ import io.smallrye.reactive.messaging.annotations.Broadcast;
  */
 @ApplicationScoped
 public class SuperStats {
-  private static final String SPAN_KEY = "CURRENT_SPAN";
-  private static final String MESSAGE_KEY = "CURRENT_MESSAGE";
+  private static final Object SPAN_KEY = "CURRENT_SPAN";
+  private static final Object MESSAGE_KEY = "CURRENT_MESSAGE";
 
   static final String FIGHTS_CHANNEL_NAME = "fights";
   static final String TEAM_STATS_CHANNEL_NAME = "team-stats";
@@ -97,10 +97,10 @@ public class SuperStats {
   private Multi<Iterable<Score>> computeTopWinners(Multi<Fight> fights) {
     return fights
       .withContext((multi, ctx) -> {
-          var spanName = "SuperStats.computeTopWinners";
+          Object spanName = "SuperStats.computeTopWinners";
 
           return multi
-            .invoke(fight -> ctx.put(spanName, createChildSpan(spanName, fight, getParentSpan(ctx))))
+            .invoke(fight -> ctx.put(spanName, createChildSpan(spanName.toString(), fight, getParentSpan(ctx))))
             .invoke(fight -> Log.debugf("[computeTopWinners] - Got message: %s", fight))
             .group().by(Fight::getWinnerName)
             .flatMap(group ->
@@ -144,7 +144,7 @@ public class SuperStats {
     return message.withPayload(scores);
   }
 
-  private static void closeSpanFromContext(Context ctx, String spanName) {
+  private static void closeSpanFromContext(Context ctx, Object spanName) {
     closeSpan(Optional.ofNullable(ctx.getOrElse(spanName, () -> null)));
     ctx.delete(spanName);
   }

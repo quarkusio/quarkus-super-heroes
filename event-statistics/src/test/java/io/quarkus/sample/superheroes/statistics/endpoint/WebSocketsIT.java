@@ -45,17 +45,15 @@ import io.quarkus.test.kafka.KafkaCompanionResource;
 import io.quarkus.sample.superheroes.fight.schema.Fight;
 import io.quarkus.sample.superheroes.statistics.domain.TeamScore;
 
-import com.fasterxml.jackson.annotation.JsonCreator.Mode;
 import com.fasterxml.jackson.annotation.JsonInclude.Include;
-import com.fasterxml.jackson.databind.DeserializationFeature;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.module.paramnames.ParameterNamesModule;
 import io.apicurio.registry.serde.avro.AvroKafkaDeserializer;
 import io.apicurio.registry.serde.avro.AvroKafkaSerializer;
 import io.apicurio.registry.serde.avro.AvroSerdeConfig;
 import io.apicurio.registry.serde.avro.ReflectAvroDatumProvider;
 import io.smallrye.mutiny.unchecked.Unchecked;
 import io.smallrye.reactive.messaging.kafka.companion.KafkaCompanion;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 
 /**
  * Integration tests for the {@link TeamStatsWebSocket} and {@link TopWinnerWebSocket} WebSockets.
@@ -72,7 +70,9 @@ class WebSocketsIT {
 	private static final String HERO_TEAM_NAME = "heroes";
 	private static final String VILLAIN_TEAM_NAME = "villains";
 	private static final String VILLAIN_NAME = "Darth Vader";
-  private static final ObjectMapper OBJECT_MAPPER = new ObjectMapper();
+  private static final ObjectMapper OBJECT_MAPPER = JsonMapper.builder()
+    .changeDefaultPropertyInclusion(incl -> incl.withContentInclusion(Include.NON_EMPTY).withValueInclusion(Include.NON_EMPTY))
+    .build();
   private static ClassSecurityPredicate originalValidator;
 
 	@TestHTTPResource("/stats/team")
@@ -86,10 +86,6 @@ class WebSocketsIT {
 
   @BeforeAll
   public static void beforeAll() {
-    OBJECT_MAPPER.setDefaultPropertyInclusion(Include.NON_EMPTY);
-    OBJECT_MAPPER.registerModule(new ParameterNamesModule(Mode.PROPERTIES));
-    OBJECT_MAPPER.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
-
     // Avro 1.12.2+ only (de)serializes trusted classes. The Quarkus avro extension's validator only exists
     // in the application JVM, not in this test JVM, so trust the generated Fight schema class here
     originalValidator = ClassSecurityValidator.getGlobal();

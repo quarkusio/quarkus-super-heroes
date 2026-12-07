@@ -16,8 +16,6 @@ import io.quarkus.sample.superheroes.villain.api.resources.VillainsResource;
 import io.quarkus.sample.superheroes.villain.mapping.VillainMapper;
 import io.quarkus.sample.superheroes.villain.service.VillainService;
 
-import io.smallrye.common.annotation.RunOnVirtualThread;
-
 public class VillainResource implements VillainsResource {
   @Inject
 	VillainService service;
@@ -29,7 +27,6 @@ public class VillainResource implements VillainsResource {
   UriInfo uriInfo;
 
   @Override
-  @RunOnVirtualThread
 	public Response getRandomVillain() {
 		return this.service.findRandomVillain()
 			.map(v -> {
@@ -43,7 +40,6 @@ public class VillainResource implements VillainsResource {
 	}
 
   @Override
-  @RunOnVirtualThread
 	public List<Villain> getAllVillains(String nameFilter) {
     var villains = (nameFilter != null)
       ? this.service.findAllVillainsHavingName(nameFilter)
@@ -55,7 +51,6 @@ public class VillainResource implements VillainsResource {
 	}
 
   @Override
-  @RunOnVirtualThread
 	public Response getVillain(Long id) {
 		return this.service.findVillainById(id)
 			.map(v -> {
@@ -69,7 +64,6 @@ public class VillainResource implements VillainsResource {
 	}
 
   @Override
-  @RunOnVirtualThread
 	public Response createVillain(Villain villain) {
 		var v = this.service.persistVillain(this.villainMapper.toEntity(villain));
 		var uri = this.uriInfo.getAbsolutePathBuilder().path(Long.toString(v.id)).build();
@@ -78,7 +72,6 @@ public class VillainResource implements VillainsResource {
 	}
 
   @Override
-  @RunOnVirtualThread
 	public Response fullyUpdateVillain(Long id, Villain villain) {
     var entity = this.villainMapper.toEntity(villain);
 
@@ -98,7 +91,6 @@ public class VillainResource implements VillainsResource {
 	}
 
   @Override
-  @RunOnVirtualThread
   public Response replaceAllVillains(List<Villain> villains) {
     this.service.replaceAllVillains(this.villainMapper.toEntityList(villains));
 		var uri = this.uriInfo.getAbsolutePathBuilder().build();
@@ -107,7 +99,6 @@ public class VillainResource implements VillainsResource {
   }
 
   @Override
-  @RunOnVirtualThread
 	public Response partiallyUpdateVillain(Long id, VillainPatch villain) {
     var entity = this.villainMapper.toEntity(villain);
 
@@ -127,7 +118,6 @@ public class VillainResource implements VillainsResource {
 	}
 
   @Override
-  @RunOnVirtualThread
 	public Response deleteAllVillains() {
 		this.service.deleteAllVillains();
 		Log.debug("Deleted all villains");
@@ -135,7 +125,6 @@ public class VillainResource implements VillainsResource {
 	}
 
   @Override
-  @RunOnVirtualThread
 	public Response deleteVillain(Long id) {
 		this.service.deleteVillain(id);
 		Log.debugf("Villain with id %d deleted ", id);

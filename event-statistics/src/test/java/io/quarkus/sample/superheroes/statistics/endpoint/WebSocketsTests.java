@@ -30,7 +30,7 @@ import io.quarkus.websockets.next.WebSocketClientConnection;
 import io.quarkus.sample.superheroes.statistics.domain.Score;
 import io.quarkus.sample.superheroes.statistics.domain.TeamScore;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import io.smallrye.mutiny.Multi;
 import io.smallrye.mutiny.Uni;
 import io.smallrye.mutiny.unchecked.Unchecked;
