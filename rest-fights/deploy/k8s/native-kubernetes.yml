@@ -12,9 +12,9 @@ metadata:
     app.quarkus.io/vcs-url: https://github.com/quarkusio/quarkus-super-heroes
     app.openshift.io/connects-to: "fights-db,fights-kafka,apicurio,rest-villains,rest-heroes,rest-narration,grpc-locations,otel-lgtm"
     app.quarkus.io/quarkus-version: 3.40.1.2
-    app.quarkus.io/commit-id: ceea945db4eba31a3a54904e4ee98cd6aeabae39
+    app.quarkus.io/commit-id: 9136acee1c15884cf977b9c2bbcd4d2528c70b91
     app.quarkus.io/vcs-uri: https://github.com/quarkusio/quarkus-super-heroes.git
-    app.quarkus.io/build-timestamp: 2026-12-01 - 02:31:36 +0000
+    app.quarkus.io/build-timestamp: 2026-12-08 - 01:39:24 +0000
   labels:
     app.kubernetes.io/name: rest-fights
     app.kubernetes.io/part-of: fights-service
@@ -215,9 +215,9 @@ metadata:
     app.quarkus.io/vcs-url: https://github.com/quarkusio/quarkus-super-heroes
     app.openshift.io/connects-to: "fights-db,fights-kafka,apicurio,rest-villains,rest-heroes,rest-narration,grpc-locations,otel-lgtm"
     app.quarkus.io/quarkus-version: 3.40.1.2
-    app.quarkus.io/commit-id: ceea945db4eba31a3a54904e4ee98cd6aeabae39
+    app.quarkus.io/commit-id: 9136acee1c15884cf977b9c2bbcd4d2528c70b91
     app.quarkus.io/vcs-uri: https://github.com/quarkusio/quarkus-super-heroes.git
-    app.quarkus.io/build-timestamp: 2026-12-01 - 02:31:36 +0000
+    app.quarkus.io/build-timestamp: 2026-12-08 - 01:39:24 +0000
   labels:
     app.kubernetes.io/name: rest-fights
     app.kubernetes.io/part-of: fights-service
@@ -430,9 +430,9 @@ metadata:
     app.quarkus.io/vcs-url: https://github.com/quarkusio/quarkus-super-heroes
     app.openshift.io/connects-to: "fights-db,fights-kafka,apicurio,rest-villains,rest-heroes,rest-narration,grpc-locations,otel-lgtm"
     app.quarkus.io/quarkus-version: 3.40.1.2
-    app.quarkus.io/commit-id: ceea945db4eba31a3a54904e4ee98cd6aeabae39
+    app.quarkus.io/commit-id: 9136acee1c15884cf977b9c2bbcd4d2528c70b91
     app.quarkus.io/vcs-uri: https://github.com/quarkusio/quarkus-super-heroes.git
-    app.quarkus.io/build-timestamp: 2026-12-01 - 02:31:36 +0000
+    app.quarkus.io/build-timestamp: 2026-12-08 - 01:39:24 +0000
   labels:
     app.kubernetes.io/name: rest-fights
     app.kubernetes.io/part-of: fights-service
@@ -446,8 +446,8 @@ spec:
   replicas: 1
   selector:
     matchLabels:
-      app.kubernetes.io/part-of: fights-service
       app.kubernetes.io/name: rest-fights
+      app.kubernetes.io/part-of: fights-service
       app.kubernetes.io/version: native-latest
   template:
     metadata:
@@ -457,16 +457,16 @@ spec:
         app.quarkus.io/vcs-url: https://github.com/quarkusio/quarkus-super-heroes
         app.openshift.io/connects-to: "fights-db,fights-kafka,apicurio,rest-villains,rest-heroes,rest-narration,grpc-locations,otel-lgtm"
         app.quarkus.io/quarkus-version: 3.40.1.2
-        app.quarkus.io/commit-id: ceea945db4eba31a3a54904e4ee98cd6aeabae39
+        app.quarkus.io/commit-id: 9136acee1c15884cf977b9c2bbcd4d2528c70b91
         app.quarkus.io/vcs-uri: https://github.com/quarkusio/quarkus-super-heroes.git
-        app.quarkus.io/build-timestamp: 2026-12-01 - 02:31:36 +0000
+        app.quarkus.io/build-timestamp: 2026-12-08 - 01:39:24 +0000
       labels:
         app: rest-fights
         application: fights-service
         system: quarkus-super-heroes
         app.kubernetes.io/managed-by: quarkus
-        app.kubernetes.io/part-of: fights-service
         app.kubernetes.io/name: rest-fights
+        app.kubernetes.io/part-of: fights-service
         app.kubernetes.io/version: native-latest
     spec:
       containers:
@@ -475,13 +475,13 @@ spec:
               valueFrom:
                 fieldRef:
                   fieldPath: metadata.namespace
-            - name: quarkus.microcks.default.http.port
-              value: ""
-            - name: quarkus.microcks.default.http.host
-              value: ""
             - name: quarkus.microcks.default.grpc.host
               value: ""
             - name: quarkus.microcks.default.grpc.port
+              value: ""
+            - name: quarkus.microcks.default.http.port
+              value: ""
+            - name: quarkus.microcks.default.http.host
               value: ""
             - name: QUARKUS_LIQUIBASE_MONGODB_ENABLED
               value: "false"
