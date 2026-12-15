@@ -54,7 +54,7 @@ class NarrationResourceIT {
 
   private static final String NARRATION_REQUEST_JSON = """
     {
-      "model": "gpt-4o-mini",
+      "model": "gpt-6-luna",
       "messages": [
         {
           "role": "system",

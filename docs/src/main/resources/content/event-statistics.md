@@ -65,6 +65,8 @@ A sample payload might look like this:
 
 This application has a full suite of tests, including an integration test suite (`TeamStatsWebSocketIT` and `TopWinnerWebSocketIT`). The integration test suite uses [Quarkus Dev Services](https://quarkus.io/guides/getting-started-testing#testing-dev-services) to interact with a Kafka instance. Integration tests can inject a `KafkaProducer` to place messages on the topic and then listen on the WebSockets to verify stats were correctly computed.
 
+The unit tests configure the application to use the [testing connector](https://smallrye.io/smallrye-reactive-messaging/latest/concepts/testing) from [SmallRye Reactive Messaging](https://smallrye.io/smallrye-reactive-messaging) (`smallrye-testing`) so `Fight` messages can be delivered to the `fights` channel without a Kafka broker.
+
 ## Running the Application
 
 The application runs on port `8085` (defined by `quarkus.http.port` in `application.properties`).

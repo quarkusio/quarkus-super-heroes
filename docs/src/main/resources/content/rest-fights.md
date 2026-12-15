@@ -9,7 +9,7 @@ content-toc: true
 
 This is the Fight REST API microservice. It is a reactive HTTP microservice exposing an API for performing fights between [Heroes]({site.url('/rest-heroes')}) and [Villains]({site.url('/rest-villains')}), in a location obtained from the [Location Service]({site.url('/grpc-locations')}). Once a winner has been determined, the [Narration service]({site.url('/rest-narration')}) creates a narration of the fight.
 
-Each fight and its corresponding narration is then persisted into a MongoDB database and can be retrieved via the REST API. This service is implemented using [RESTEasy Reactive](https://quarkus.io/guides/resteasy-reactive) with reactive endpoints and [Quarkus MongoDB Reactive with Panache's active record pattern](https://quarkus.io/guides/mongodb-panache#reactive).
+Each fight and its corresponding narration is then persisted into a MongoDB database and can be retrieved via the REST API. This service is implemented using [Quarkus REST](https://quarkus.io/guides/rest) with reactive endpoints and [Quarkus MongoDB Reactive with Panache's active record pattern](https://quarkus.io/guides/mongodb-panache#reactive).
 
 This service uses a **contract-first** approach: the REST API interface is generated at build time from the OpenAPI specification (`src/main/resources/openapi/openapi.yml`) using the [Quarkiverse OpenAPI Generator Server extension](https://docs.quarkiverse.io/quarkus-openapi-generator/dev/server.html). The OpenAPI spec is the single source of truth for both the generated JAX-RS interface and the Swagger UI documentation.
 
@@ -59,7 +59,7 @@ Retry logic to the downstream [Hero]({site.url('/rest-heroes')}), [Villain]({sit
 
 #### Hero Client
 
-The `HeroRestClient` is implemented using the [reactive rest client](https://quarkus.io/guides/rest-client-reactive). All of its configuration can be found in `application.properties` under the `quarkus.rest-client.hero-client` key. This client is not exposed outside of the `io.quarkus.sample.superheroes.fight.client` package.
+The `HeroRestClient` is implemented using the [Quarkus REST Client](https://quarkus.io/guides/rest-client). All of its configuration can be found in `application.properties` under the `quarkus.rest-client.hero-client` key. This client is not exposed outside of the `io.quarkus.sample.superheroes.fight.client` package.
 
 The `HeroClient` class wraps the `HeroRestClient` and adds some resiliency to it:
 
@@ -68,14 +68,14 @@ The `HeroClient` class wraps the `HeroRestClient` and adds some resiliency to it
 
 #### Villain Client
 
-The `VillainClient` is implemented using the [JAX-RS client API](https://docs.oracle.com/javaee/7/tutorial/jaxrs-client001.htm) with the [RESTEasy Reactive client](https://quarkus.io/guides/resteasy-reactive#resteasy-reactive-client). All of its configuration can be found in `application.properties` under the `fight.villain.client-base-url` key.
+The `VillainClient` is implemented using the [JAX-RS client API](https://docs.oracle.com/javaee/7/tutorial/jaxrs-client001.htm) with the [Quarkus REST client](https://quarkus.io/guides/rest#rest-client). All of its configuration can be found in `application.properties` under the `fight.villain.client-base-url` key.
 
 - The downstream [Villain service]({site.url('/rest-villains')}) returns a `404` if no random `Villain` is found. `VillainClient` handles this case and simulates the service returning nothing.
 - In the event the downstream [Villain service]({site.url('/rest-villains')}) returns an error, `VillainClient` adds 3 retries with a 200ms delay between each retry.
 
 #### Narration Client
 
-The `NarrationClient` is implemented using the [reactive rest client](https://quarkus.io/guides/rest-client-reactive). All of its configuration can be found in `application.properties` under the `quarkus.rest-client.narration-client` key.
+The `NarrationClient` is implemented using the [Quarkus REST Client](https://quarkus.io/guides/rest-client). All of its configuration can be found in `application.properties` under the `quarkus.rest-client.narration-client` key.
 
 #### Location Client
 
@@ -105,8 +105,8 @@ In all cases, the default load balancing algorithm used is [round robin](http://
 
 This application has a full suite of tests, including an integration test suite.
 
-- The test suite uses [Wiremock](http://wiremock.org/) for [mocking http calls](https://quarkus.io/guides/rest-client-reactive#using-a-mock-http-server-for-tests) to the downstream [Hero]({site.url('/rest-heroes')}), [Villain]({site.url('/rest-villains')}), and [Narration]({site.url('/rest-narration')}) services.
-- The test suite configures the application to use the [in-memory connector](https://smallrye.io/smallrye-reactive-messaging/smallrye-reactive-messaging/3.11/testing/testing.html) from [SmallRye Reactive Messaging](https://smallrye.io/smallrye-reactive-messaging) for verifying interactions with Kafka.
+- The test suite uses [Wiremock](http://wiremock.org/) for [mocking http calls](https://quarkus.io/guides/rest-client#using-a-mock-http-server-for-tests) to the downstream [Hero]({site.url('/rest-heroes')}), [Villain]({site.url('/rest-villains')}), and [Narration]({site.url('/rest-narration')}) services.
+- The test suite configures the application to use the [testing connector](https://smallrye.io/smallrye-reactive-messaging/latest/concepts/testing) from [SmallRye Reactive Messaging](https://smallrye.io/smallrye-reactive-messaging) for verifying interactions with Kafka.
 - The integration test suite uses [Quarkus Dev Services](https://quarkus.io/guides/getting-started-testing#testing-dev-services) to interact with a Kafka instance so messages placed onto the Kafka broker by the application can be verified.
 
 ### Contract testing with Pact
